@@ -1,6 +1,44 @@
 (() => {
   'use strict';
   const labels = {
+    ja: {
+  "title": "INTER•SCAPE | インタースケープ",
+  "meta": "黒い球体が現れた日、人々は夢から目覚めなくなった。他人の夢に入る能力を持つエージェント・ケイが、彼らを救うために夢へと潜る。ROOMTONE Gamesのアクションアドベンチャー、INTER•SCAPE。",
+  "enter": "夢の中へ",
+  "leave": "夢から戻る",
+  "portalDesc": "黒い球体の中に見える風景を大きく表示します。",
+  "choose": "夢の風景を選択",
+  "halo": "光の輪",
+  "goggles": "夢の主を探せ",
+  "screens": "モニタールーム",
+  "fullPhoto": "スクリーンショットを拡大",
+  "failure": "風景を読み込めませんでした。もう一度選んでください。",
+  "coverAlt": "赤い花畑に宇宙服を着た人物が立ち、その頭上に巨大な球体が浮かんでいる。",
+  "haloAlt": "光の輪の前に人物が浮かび、周囲に紫の光の軌跡が広がっている。",
+  "gogglesAlt": "白黒の画面に、帽子とコートを身につけたクマが映っている。左上には夢の主を探すよう促す目標が表示されている。",
+  "screensAlt": "天井からつり下げられた3台のモニターが緑色に光り、その下に2人の人物が立っている。",
+  "leadOne": "黒い球体が現れた日、",
+  "leadTwo": "人々は夢から目覚めなくなった。",
+  "menu": "メニュー",
+  "trailerTitle": "公式トレーラー",
+  "motionPlay": "動画を再生",
+  "motionReplay": "もう一度再生",
+  "motionPause": "一時停止",
+  "motionError": "動画を読み込めませんでした。もう一度お試しください。",
+  "release": "発売予定",
+  "nav": "メインナビゲーション",
+  "storyNav": "物語",
+  "playNav": "ゲームプレイ",
+  "journalNav": "開発ニュース",
+  "infoNav": "ゲーム情報",
+  "language": "表示言語",
+  "skip": "本文へ移動",
+  "trailer": "トレーラーを見る",
+  "wish": "Steamでウィッシュリストに追加",
+  "close": "閉じる",
+  "youtube": "YouTubeで見る ↗",
+  "credits": "© 2026 ROOMTONE Games. 販売：RED BRICK HOUSE."
+},
     ko: {
       title:'INTER•SCAPE | 인터스케이프', meta:'검은 구체가 나타난 뒤, 사람들은 꿈에서 깨어나지 못했다. 다른 사람의 꿈에 들어갈 수 있는 요원 케이가 이들을 구하러 나선다. 룸톤게임즈의 액션 어드벤처 INTER•SCAPE.',
       enter:'꿈속으로 들어가기', leave:'꿈에서 나오기', portalDesc:'구체 안에 보이는 장면을 크게 봅니다.', choose:'꿈 장면 선택',
@@ -70,6 +108,7 @@
     language = next;
     document.documentElement.lang = next === 'zh' ? 'zh-CN' : next;
     picker.value = next;
+    for (const node of document.querySelectorAll("[data-copy-lang]")) node.lang = next === "ja" ? "ja" : "en";
     for (const node of nodes) node.textContent = t(node.dataset.t);
     for (const node of attributes) node.setAttribute('aria-label',t(node.dataset.aria));
     document.title = t('title');

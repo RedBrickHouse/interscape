@@ -3,6 +3,14 @@
   const dialog = document.getElementById('still-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const controls = {
+    ja: {
+  "close": "閉じる",
+  "prev": "前の風景",
+  "next": "次の風景",
+  "original": "元の画像を開く",
+  "retry": "再試行",
+  "failed": "スクリーンショットを読み込めませんでした。"
+},
     ko:{ close:'닫기', prev:'이전 장면', next:'다음 장면', original:'원본 이미지 열기', retry:'다시 시도', failed:'스크린샷을 불러오지 못했습니다.' },
     en:{ close:'Close', prev:'Previous scene', next:'Next scene', original:'Original file', retry:'Try again', failed:'The screenshot could not load.' },
     zh:{ close:'关闭', prev:'上一张', next:'下一张', original:'原图', retry:'重试', failed:'截图加载失败。' }

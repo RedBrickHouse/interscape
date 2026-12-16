@@ -103,6 +103,9 @@ body[data-dream="other"] .cut-street figcaption .cut-other { display: inline; }
 .cut-journal time { font: 500 .77rem/1.4 var(--sans); color: #685f59; font-variant-numeric: tabular-nums; letter-spacing: .035em; }
 .cut-newsfeature p { margin-top: 5px; font-size: clamp(.9rem,1.05vw,1.07rem); color: #564d47; line-height: 1.75; }
 .cut-newsline { grid-column: 2; grid-template-columns: 1fr auto; gap: 4px 16px; align-content: center; padding-block: 12px; }
+:lang(ja) .cut-newsline { grid-template-columns: minmax(0,1fr) auto; }
+:lang(ja) .cut-newsline h3 { word-break: normal; overflow-wrap: anywhere; }
+:lang(ja) .cut-newshead { flex-wrap: wrap; }
 .cut-newsline + .cut-newsline { border-top: 1px solid var(--chapter-rule); }
 .cut-newsline time, .cut-newsline h3 { grid-column: 1; }
 .cut-newsline h3 { font-size: clamp(1.01rem,1.21vw,1.39rem); }

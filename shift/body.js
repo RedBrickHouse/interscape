@@ -12,7 +12,7 @@
   function updateStoreLink() {
     const locale = document.documentElement.lang.split("-")[0];
     const url = new URL(specs.href);
-    url.searchParams.set("l", { ko: "koreana", zh: "schinese", en: "english" }[locale] || "english");
+    url.searchParams.set("l", { ko: "koreana", zh: "schinese", en: "english", ja: "japanese" }[locale] || "english");
     specs.href = url.href;
   }
   if (specs) {

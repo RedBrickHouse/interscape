@@ -9,7 +9,7 @@
   <script>
     const home = new URL('../', location.href);
     const lang = new URL(location.href).searchParams.get('lang');
-    if (['ko', 'en', 'zh'].includes(lang)) home.searchParams.set('lang', lang);
+    if (['ko', 'en', 'zh', 'ja'].includes(lang)) home.searchParams.set('lang', lang);
     const sections = {'#dream-atlas':'#lobby', '#play':'#gameplay', '#story':'#story', '#journal':'#journal', '#information':'#information'};
     home.hash = sections[location.hash] || '';
     location.replace(home);

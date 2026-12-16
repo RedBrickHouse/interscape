@@ -10,6 +10,7 @@
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
+:root:lang(ja) { --sans: "DM Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; --serif: "Cormorant Garamond", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; --book: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 img, video { max-width: 100%; }

@@ -10,6 +10,7 @@
   color:var(--ivory); background:var(--night); font-family:var(--sans); -webkit-font-smoothing:antialiased;
 }
 :root:lang(zh) { --serif:"Site Spectral","Site Book SC","Songti SC",serif; --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; }
+:root:lang(ja) { --serif:"Site Spectral","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; --sans:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif; }
 * { box-sizing:border-box; }
 body { margin:0; }
 button,select { font:inherit; color:inherit; }

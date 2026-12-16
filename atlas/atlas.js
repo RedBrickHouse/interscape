@@ -19,6 +19,44 @@
     neon: { plate: 'Fig. III', ink: '#694368' }
   };
   const openingCopy = {
+    ja: {
+  "expandWorld": "夢の風景を拡大",
+  "next": "次の風景",
+  "previous": "前の風景",
+  "genre": "物語を楽しむアクションアドベンチャー",
+  "coming": "発売予定",
+  "skip": "本文へ移動",
+  "nav": "目次",
+  "language": "表示言語",
+  "navStory": "物語",
+  "navPlay": "ゲームプレイ",
+  "navJournal": "開発ニュース",
+  "navInfo": "ゲーム情報",
+  "lead": "眠る人々を目覚めさせるため、エージェント・ケイは他人の夢へと潜る。",
+  "wish": "Steamでウィッシュリストに追加",
+  "film": "公式トレーラー",
+  "worlds": "夢の索引",
+  "choose": "夢の風景を選択",
+  "flowers": "赤い花畑",
+  "noir": "モノクロの路地",
+  "neon": "ネオンの街",
+  "flowersAlt": "赤い花畑と石柱の間に光の輪が浮かんでいる。",
+  "noirAlt": "モノクロの路地で、古い車のそばにケイが立っている。",
+  "neonAlt": "ネオンに照らされた道路へ向かって人物が落下している。",
+  "motion": "背景の動きを止める",
+  "resume": "背景の動きを再開",
+  "close": "閉じる",
+  "youtube": "YouTubeで見る ↗",
+  "description": "エージェント・ケイと夢の地図を広げよう。ROOMTONE Gamesの物語を楽しむアクションアドベンチャー、INTER•SCAPE。",
+  "title": "INTER•SCAPE — 夢の地図帳",
+  "atlasDream": "夢の",
+  "atlasBook": "地図帳",
+  "rubricStory": "物語",
+  "rubricCinema": "上映室",
+  "rubricStudio": "開発スタジオより",
+  "rubricInfo": "作品情報",
+  "credits": "販売：RED BRICK HOUSE. 無断転載を禁じます。"
+},
     ko: {
       expandWorld: '꿈 풍경 크게 보기', next: '다음 풍경', previous: '이전 풍경',
       genre: '스토리 액션 어드벤처', coming: '출시 예정', skip: '본문으로', nav: '목차', language: '언어', navStory: '이야기', navPlay: '플레이', navJournal: '개발 소식', navInfo: '게임 정보',
@@ -47,6 +85,7 @@
       description: '随特工凯进入他人的梦境，体验 ROOMTONE Games 的剧情动作冒险游戏 INTER•SCAPE。'
     }
   };
+  const defaultTitle = document.title;
   const copyNodes = [...document.querySelectorAll('[data-copy]')];
   const defaultCopy = Object.fromEntries(copyNodes.map(node => [node.dataset.copy, node.textContent]));
   const url = new URL(location.href);
@@ -83,7 +122,10 @@
   }
   function setLanguage(next, changeUrl) {
     lang = next;
+    for (const node of document.querySelectorAll("[data-copy-lang]")) node.lang = lang === "ja" ? "ja" : "en";
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.title = openingCopy[lang].title || defaultTitle;
+    document.querySelector('meta[property="og:title"]').content = document.title;
     for (const node of copyNodes) node.textContent = translation(node.dataset.copy);
     for (const node of document.querySelectorAll('[data-copy-aria]')) node.setAttribute('aria-label', translation(node.dataset.copyAria));
     for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));

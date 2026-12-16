@@ -17,11 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&family=Noto+Serif+SC:wght@500&display=swap">
-  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="atlas.css?v=20261216-ja2">
   <link rel="stylesheet" href="chapters.css">
-  <script src="chapters-copy.js" defer></script>
-  <script src="atlas.js" defer></script>
-  <script src="chapters.js" defer></script>
+  <script src="chapters-copy.js?v=20261216-ja" defer></script>
+  <script src="atlas.js?v=20261216-ja2" defer></script>
+  <script src="chapters.js?v=20261216-ja" defer></script>
 </head>
 <body>
 <a class="a-skip" href="#dream-atlas" data-copy="skip">본문으로</a>
@@ -31,7 +31,7 @@
     <nav class="atlas-nav" aria-label="목차" data-copy-aria="nav">
       <a href="#story" data-copy="navStory">이야기</a><a href="#play" data-copy="navPlay">플레이</a><a href="#journal" data-copy="navJournal">개발 소식</a><a href="#information" data-copy="navInfo">게임 정보</a>
     </nav>
-    <div class="atlas-languages" role="group" aria-label="언어" data-copy-aria="language"><button type="button" data-lang="ko" aria-pressed="true" aria-label="한국어">KR</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-lang="zh" aria-pressed="false" aria-label="简体中文">中</button></div>
+    <div class="atlas-languages" role="group" aria-label="언어" data-copy-aria="language"><button type="button" data-lang="ko" aria-pressed="true" aria-label="한국어">KR</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button><button type="button" data-lang="zh" aria-pressed="false" aria-label="简体中文">中</button><button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">日本語</button></div>
   </div>
 </header>
 <main>
@@ -40,7 +40,7 @@
   <div class="atlas-wrap chart-room">
     <div class="cover-copy">
       <p class="cover-credit">ROOMTONE GAMES <i aria-hidden="true"></i> <span data-copy="genre">스토리 액션 어드벤처</span></p>
-      <h1 id="atlas-title"><span class="a-sr">INTER•SCAPE — </span><span>Dream</span> <em>Atlas</em></h1>
+      <h1 id="atlas-title"><span class="a-sr">INTER•SCAPE — </span><span data-copy="atlasDream">Dream</span> <em data-copy="atlasBook">Atlas</em></h1>
       <p class="atlas-lead" data-copy="lead">잠든 이들을 깨우기 위해, 요원 케이는 타인의 꿈으로 들어갑니다.</p>
       <div class="cover-actions">
         <a class="ink-button" href="https://store.steampowered.com/app/3093160/INTERSCAPE/" target="_blank" rel="noopener"><span data-copy="wish">Steam에서 찜하기</span><span aria-hidden="true">↗</span></a>
@@ -73,7 +73,7 @@
   <div class="atlas-wrap">
     <div class="folio-story-spread">
       <div class="folio-story-text">
-        <p class="folio-rubric" lang="en">The story</p>
+        <p class="folio-rubric" lang="en" data-copy="rubricStory" data-copy-lang>The story</p>
         <h2 id="folio-story-title" class="folio-title"><span data-copy="storyLeadA">꿈을 고를 수 있던</span> <span data-copy="storyLeadB">사람들.</span></h2>
         <p data-copy="oracleFirst">블루닷의 드림머신 ‘오라클’ 덕분에 사람들은 원하는 꿈을 꿀 수 있었다. 검은 구체가 하늘에 나타나기 전까지는.</p>
         <p data-copy="oracleSecond">이제 누구도 잠에서 깨지 못한다. 다른 사람의 꿈에 들어갈 수 있는 다이브 요원 케이는 그들을 깨울 방법을 찾아 나선다.</p>
@@ -103,7 +103,7 @@
   <div class="atlas-wrap folio-booth">
     <div class="folio-projection">
       <div class="folio-cinema-heading">
-        <p lang="en" class="folio-rubric">Screening room</p>
+        <p lang="en" class="folio-rubric" data-copy="rubricCinema" data-copy-lang>Screening room</p>
         <h2 id="folio-play-title" class="folio-title" data-copy="cinemaHead">꿈의 상영실</h2>
       </div>
       <div class="folio-reel">
@@ -133,7 +133,7 @@
 <section id="journal" class="folio-journal" aria-labelledby="folio-journal-title">
   <div class="atlas-wrap">
     <div class="folio-journal-heading">
-      <div><p class="folio-rubric" lang="en">From the studio</p><h2 id="folio-journal-title" class="folio-title" data-copy="journalHead">개발 일지</h2></div>
+      <div><p class="folio-rubric" lang="en" data-copy="rubricStudio" data-copy-lang>From the studio</p><h2 id="folio-journal-title" class="folio-title" data-copy="journalHead">개발 일지</h2></div>
       <a class="folio-external" href="https://store.steampowered.com/news/app/3093160/" target="_blank" rel="noopener"><span data-copy="allNews">Steam 소식 전체 보기</span><span aria-hidden="true">↗</span></a>
     </div>
     <div class="folio-dispatch">
@@ -162,7 +162,7 @@
 </section>
 <section id="information" class="folio-colophon" aria-labelledby="folio-info-title">
   <div class="atlas-wrap folio-colophon-layout">
-    <div class="folio-imprint"><p class="folio-rubric" lang="en">Colophon</p><h2 id="folio-info-title" class="folio-title" data-copy="infoHead">작품 정보</h2>
+    <div class="folio-imprint"><p class="folio-rubric" lang="en" data-copy="rubricInfo" data-copy-lang>Colophon</p><h2 id="folio-info-title" class="folio-title" data-copy="infoHead">작품 정보</h2>
       <p data-copy="infoBlurb">룸톤게임즈가 만드는 싱글플레이 스토리 액션 어드벤처.</p>
       <div class="folio-stores"><a href="https://store.steampowered.com/app/3093160/INTERSCAPE/" target="_blank" rel="noopener">Steam <span aria-hidden="true">↗</span></a><a href="https://store.playstation.com/en-us/concept/10015911" target="_blank" rel="noopener">PlayStation <span aria-hidden="true">↗</span></a></div>
     </div>
@@ -177,7 +177,7 @@
 <footer class="folio-footer">
   <div class="atlas-wrap folio-footer-inner">
     <div class="folio-partners"><a href="https://redbrickhouse.gg/" target="_blank" rel="noopener"><img src="../img/rbh-logo.svg" width="228" height="66" loading="lazy" alt="RED BRICK HOUSE"></a><a href="https://www.roomtonegames.com/" target="_blank" rel="noopener"><img src="../img/roomtone-logo.png" width="527" height="185" loading="lazy" alt="ROOMTONE Games"></a></div>
-    <p>© 2026 ROOMTONE Games.<br>Published by RED BRICK HOUSE. All rights reserved.</p>
+    <p data-copy-lang lang="en">© 2026 ROOMTONE Games.<br><span data-copy="credits">Published by RED BRICK HOUSE. All rights reserved.</span></p>
     <a class="folio-top" href="#dream-atlas"><span data-copy="topLink">처음으로</span><span aria-hidden="true">↑</span></a>
   </div>
 </footer>
