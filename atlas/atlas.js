@@ -124,6 +124,9 @@
     lang = next;
     for (const node of document.querySelectorAll("[data-copy-lang]")) node.lang = lang === "ja" ? "ja" : "en";
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('a[href="https://redbrickhouse.gg/"], a[href="https://redbrickhouse.gg/ja/"]').forEach(function (link) {
+      link.href = lang === "ja" ? "https://redbrickhouse.gg/ja/" : "https://redbrickhouse.gg/";
+    });
     document.title = openingCopy[lang].title || defaultTitle;
     document.querySelector('meta[property="og:title"]').content = document.title;
     for (const node of copyNodes) node.textContent = translation(node.dataset.copy);

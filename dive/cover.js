@@ -107,6 +107,9 @@
   function setLanguage(next, remember) {
     language = next;
     document.documentElement.lang = next === 'zh' ? 'zh-CN' : next;
+    document.querySelectorAll('a[href="https://redbrickhouse.gg/"], a[href="https://redbrickhouse.gg/ja/"]').forEach(function (link) {
+      link.href = next === "ja" ? "https://redbrickhouse.gg/ja/" : "https://redbrickhouse.gg/";
+    });
     picker.value = next;
     for (const node of document.querySelectorAll("[data-copy-lang]")) node.lang = next === "ja" ? "ja" : "en";
     for (const node of nodes) node.textContent = t(node.dataset.t);
