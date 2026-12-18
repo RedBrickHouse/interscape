@@ -95,7 +95,7 @@
   if (!Object.hasOwn(labels,language)) {
     try { language = localStorage.getItem('interscape-lang'); } catch { language = 'ko'; }
   }
-  if (!Object.hasOwn(labels,language)) language = 'ko';
+  if (!Object.hasOwn(labels,language)) language = /^ja(?:-|$)/i.test(navigator.language || '') ? 'ja' : 'ko';
   let active = 'halo';
   let inside = false;
   let request = 0;
@@ -107,8 +107,21 @@
   function setLanguage(next, remember) {
     language = next;
     document.documentElement.lang = next === 'zh' ? 'zh-CN' : next;
-    document.querySelectorAll('a[href="https://redbrickhouse.gg/"], a[href="https://redbrickhouse.gg/ja/"]').forEach(function (link) {
-      link.href = next === "ja" ? "https://redbrickhouse.gg/ja/" : "https://redbrickhouse.gg/";
+    document.querySelectorAll('a[href^="https://redbrickhouse.gg/"]').forEach(function (link) {
+      const url = new URL(link.href);
+      if (!['/', '/en/', '/zh/', '/ja/'].includes(url.pathname)) return;
+      url.pathname = {ko:'/', en:'/en/', zh:'/zh/', ja:'/ja/'}[next];
+      if (next === 'ko') url.searchParams.set('lang', 'ko');
+      else url.searchParams.delete('lang');
+      link.href = url.href;
+    });
+    document.querySelectorAll('a[href^="https://store.steampowered.com/"]').forEach(link => {
+      const url = new URL(link.href);
+      url.searchParams.set('l', {ko:'koreana', en:'english', zh:'schinese', ja:'japanese'}[next]);
+      link.href = url.href;
+    });
+    document.querySelectorAll('a[href^="https://store.playstation.com/"]').forEach(link => {
+      link.href = 'https://store.playstation.com/' + (next === 'ja' ? 'ja-jp' : 'en-us') + '/concept/10015911';
     });
     picker.value = next;
     for (const node of document.querySelectorAll("[data-copy-lang]")) node.lang = next === "ja" ? "ja" : "en";
